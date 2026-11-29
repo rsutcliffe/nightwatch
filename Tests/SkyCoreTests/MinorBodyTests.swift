@@ -27,6 +27,29 @@ private func apart(_ ra1: Double, _ dec1: Double, _ ra2: Double, _ dec2: Double)
     }
 }
 
+/// The engine's Pluto and constellation caches fill on first use; from many threads at once each answer must match the one-thread answer (#270).
+/// Centuries no other test asks about, so Pluto's segments are filled here for the first time. It cannot prove there is no race, only catch one.
+@Test func plutoAndConstellationsGiveTheSameAnswerFromManyThreadsAtOnce() {
+    let dates = (0..<16).map { utc(1100 + $0 * 180, 6, 1, 0, 0) }
+    let points = (0..<16).map { (Double($0) * 1.5, Double($0 * 11 % 160) - 80) }
+    final class Box: @unchecked Sendable { var pluto = [(Double, Double)?](repeating: nil, count: 16); var names = [String?](repeating: nil, count: 16); let lock = NSLock() }
+    let box = Box()
+    DispatchQueue.concurrentPerform(iterations: 64) { i in
+        let k = i % 16
+        let p = MinorBody.pluto.place(at: dates[k], site: site)
+        let n = Ephemeris.constellation(raHours: points[k].0, decDeg: points[k].1).symbol
+        box.lock.withLock {
+            if let seen = box.pluto[k] { #expect(seen.0 == p.raHours && seen.1 == p.decDeg) } else { box.pluto[k] = (p.raHours, p.decDeg) }
+            if let seen = box.names[k] { #expect(seen == n) } else { box.names[k] = n }
+        }
+    }
+    for k in 0..<16 {
+        let p = MinorBody.pluto.place(at: dates[k], site: site)
+        #expect(box.pluto[k].map { $0.0 == p.raHours && $0.1 == p.decDeg } == true)
+        #expect(box.names[k] == Ephemeris.constellation(raHours: points[k].0, decDeg: points[k].1).symbol && box.names[k]?.count == 3)
+    }
+}
+
 @Test func theLagrangePointsLeadAndFollowTheMoonBySixtyDegrees() {
     for day in stride(from: 0, to: 28, by: 3) {
         let date = utc(2026, 12, 1, 0, 0).addingTimeInterval(Double(day) * 86_400)

@@ -131,7 +131,16 @@ public enum Ephemeris {
         return (h.altitude, h.azimuth)
     }
 
+    /// Astronomy Engine fills two caches on first use with no lock: Pluto's orbit segments (its own note: "Using a global is not
+    /// thread-safe") and `Astronomy_Constellation`'s rotation. Two threads filling one at once read it half written (#270).
+    private static let engineCacheLock = NSLock()
+
     public static func position(of body: astro_body_t, at date: Date, site: Site) -> BodyPosition {
+        if body == BODY_PLUTO { return engineCacheLock.withLock { unlockedPosition(of: body, at: date, site: site) } }
+        return unlockedPosition(of: body, at: date, site: site)
+    }
+
+    private static func unlockedPosition(of body: astro_body_t, at date: Date, site: Site) -> BodyPosition {
         var t = astro_time_t(date)
         let eq = Astronomy_Equator(body, &t, site.observer, EQUATOR_OF_DATE, ABERRATION)
         let h = Astronomy_Horizon(&t, site.observer, eq.ra, eq.dec, REFRACTION_NORMAL)
@@ -170,7 +179,7 @@ public enum Ephemeris {
     }
 
     public static func constellation(raHours: Double, decDeg: Double) -> (symbol: String, name: String) {
-        let c = Astronomy_Constellation(raHours, decDeg)
+        let c = engineCacheLock.withLock { Astronomy_Constellation(raHours, decDeg) }
         guard c.status == ASTRO_SUCCESS, let s = c.symbol, let n = c.name else { return ("", "") }
         return (String(cString: s), String(cString: n))
     }
