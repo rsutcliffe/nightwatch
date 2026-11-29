@@ -150,6 +150,44 @@ private func bestMinutes(_ highlight: String) -> Int {
     #expect(Copy.weekHighlights(WeekNight(plan: try clearNight(2026, 12, 2, hours: 0), daysAhead: 3)) == nil)   // never an empty "Highlights:"
 }
 
+/// The target a highlight names, by its catalogue number: "Triangulum Galaxy (M33), best 20:58" or "M39, best 21:00".
+private func named(_ highlight: String, in p: NightPlan) -> RankedTarget? {
+    p.targets.first { !$0.catalogueID.isEmpty && (highlight.contains("(\($0.catalogueID)), best ") || highlight.hasPrefix("\($0.catalogueID), best ")) }
+}
+private func brightMoonUp(at d: Date) -> Bool {
+    let m = Ephemeris.moon(at: d, site: site)
+    return m.position.altDeg > 0 && m.illumination > Planner.highlightMoonLit
+}
+
+/// Owner, 29 November 2026: a 97% Moon's highlights were a nebula and two galaxies, none within the 30° that marks one Moon-washed.
+@Test func aBrightMoonKeepsGalaxiesAndNebulaeOutOfTheHighlights() throws {
+    let p = try clearNight(2026, 11, 25, hours: 8)   // the night after full Moon, up all window
+    let w = try #require(p.primary)
+    #expect(p.mode == .dark && p.moonIllumination > 0.9 && brightMoonUp(at: w.start) && brightMoonUp(at: w.end))
+    // Without the rule the picks are faint ones: this is what the line used to name.
+    let before = SessionPlanner.suggestions(anchors: [], plan: p, excluding: [], window: w, brightest: true).prefix(2)
+    #expect(before.contains { $0.group == .galaxies || $0.group == .nebulae })
+    let h = Planner.highlights(plan: p, site: site, fov: frame)
+    print("HIGHLIGHT 25 Nov, Moon \(Int(p.moonIllumination * 100))%: before \(before.map(\.name)), now \(h)")
+    #expect(!h.isEmpty)   // a cluster or a planet takes the place, the line does not go
+    for line in h {
+        let t = try #require(named(line, in: p))
+        #expect(t.group == .clusters || t.group == .planets)
+    }
+}
+
+@Test func aGalaxyBestBeforeABrightMoonRisesStaysInTheHighlights() throws {
+    let p = try clearNight(2026, 11, 29, hours: 8)   // 67% Moon, rising about 21:40: clear 20:00–04:00
+    let w = try #require(p.primary)
+    #expect(p.mode == .dark && !brightMoonUp(at: w.start) && brightMoonUp(at: w.end))
+    let h = Planner.highlights(plan: p, site: site, fov: frame)
+    print("HIGHLIGHT 29 Nov, Moon \(Int(p.moonIllumination * 100))%: \(h)")
+    let picks = try h.map { try #require(named($0, in: p)) }
+    // Each faint one named is best while the Moon is down; the first of the night is one, so the rule is by time and not by night.
+    #expect(picks.allSatisfy { ($0.group != .galaxies && $0.group != .nebulae) || !brightMoonUp(at: $0.peakTime) })
+    #expect(picks.contains { ($0.group == .galaxies || $0.group == .nebulae) && !brightMoonUp(at: $0.peakTime) })
+}
+
 @Test func theWeekGivesEachClearNightItsHighlightsAndKeepsLaterRowsLight() throws {
     let start = utc(2026, 9, 30, 6, 0)
     // Clear on the fourth night only.
