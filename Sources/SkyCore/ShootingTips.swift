@@ -62,10 +62,12 @@ public enum ShootingTips {
 
     /// `stackMinutes`: how long the target is up inside the night's clear window; nil when there is no clear window.
     /// `night`: "tonight", or "tomorrow night" while the Targets window shows tomorrow (owner's UAT, 30 September 2026).
+    /// `clear`: whether the night has a clear window. Without one, `viewable` is the time the target is up in darkness, and the
+    /// tip said "Start at 18:00, when it is clear" under a forecast of cloud all night (owner, 29 November 2026).
     public static func tip(for t: RankedTarget, presetID: String?, presetName: String?, stackMinutes: Double?, site: Site,
-                           night: String = "tonight") -> ShootingTip {
+                           night: String = "tonight", clear: Bool = true) -> ShootingTip {
         if MilkyWay.isMilkyWay(t.id) { return milkyWayTip(t, site: site) }
-        if let b = MinorBody(targetID: t.id) { return minorTip(b, t, presetName: presetName, site: site) }
+        if let b = MinorBody(targetID: t.id) { return minorTip(b, t, presetName: presetName, site: site, night: night, clear: clear) }
         let k = kind(t)
         var rows: [ShootingTip.Row] = []
         var source: String?
@@ -78,7 +80,7 @@ public enum ShootingTips {
             rows.append(.init("Use", "A bright point for focusing, plate-solving and checking the mount's tracking, rather than a subject on its own."))
             rows.append(.init("Exposure", "Keep frames short, so it stays a sharp point instead of a bloated disc."))
             if let v = t.viewable {
-                rows.append(.init("When", "Up and clear from \(Copy.hhmm(v.start, site: site)); highest at \(Copy.hhmm(t.peakTime, site: site))."))
+                rows.append(.init("When", upLine(v, t, site: site, night: night, clear: clear)))
             }
             return ShootingTip(title: "How to shoot this with \(presetName == nil ? "your telescope" : "your \(name)")", rows: rows, source: nil)
         }
@@ -125,7 +127,7 @@ public enum ShootingTips {
                 rows.append(.init("Filter", filterText(k, dualBand: "Hα + O III dual-narrowband filter", broadband: "Astronomy filter")))
                 rows.append(.init("Exposure", "Auto-Parameter picks the filter and sets the shutter to auto, gain 60 and count 999. "
                                   + "Set by hand, single frames can run up to 300 s: shorten them if stars stretch."))
-                if let h = hours { rows.append(.init("Frames", "It is up and clear for \(h) \(night).")) }
+                if let h = hours { rows.append(.init("Frames", "It is up \(clear ? "and clear" : "in darkness") for \(h) \(night).")) }
             }
         case "seestar-s50":
             source = "Filters and frame length from ZWO's Seestar S50 FAQ."
@@ -225,7 +227,7 @@ public enum ShootingTips {
             default:
                 rows.append(.init("Filter", filterText(k, dualBand: "A dual-band or narrowband filter", broadband: "No filter, or a light-pollution filter only")))
                 rows.append(.init("Exposure", "Check your telescope's manual for exposure and gain."))
-                if let h = hours { rows.append(.init("Frames", "It is up and clear for \(h) \(night).")) }
+                if let h = hours { rows.append(.init("Frames", "It is up \(clear ? "and clear" : "in darkness") for \(h) \(night).")) }
             }
         }
 
@@ -235,7 +237,9 @@ public enum ShootingTips {
                               + "if it has one: in alt-az mode the sky slowly turns in the frame."))
         }
         if let v = t.viewable, k != .constellation {
-            rows.append(.init("When", "Start at \(Copy.hhmm(v.start, site: site)), when it is clear and high enough; it is best at \(Copy.hhmm(t.peakTime, site: site))."))
+            rows.append(.init("When", clear
+                ? "Start at \(Copy.hhmm(v.start, site: site)), when it is clear and high enough; it is best at \(Copy.hhmm(t.peakTime, site: site))."
+                : upLine(v, t, site: site, night: night, clear: false)))
         }
         var tip = ShootingTip(title: "How to shoot this with \(presetName == nil ? "your telescope" : "your \(name)")", rows: rows, source: source)
         tip.copyLine = copyNumbers(k, presetID: presetID).map { numbers in
@@ -247,7 +251,7 @@ public enum ShootingTips {
 
     /// Pluto, Ceres and the Earth–Moon Lagrange points (#250): no maker publishes settings for them, so guidance without numbers,
     /// and for a Lagrange point the plain fact that there is nothing a small telescope will record.
-    static func minorTip(_ b: MinorBody, _ t: RankedTarget, presetName: String?, site: Site) -> ShootingTip {
+    static func minorTip(_ b: MinorBody, _ t: RankedTarget, presetName: String?, site: Site, night: String = "tonight", clear: Bool = true) -> ShootingTip {
         var rows: [ShootingTip.Row]
         if b.isLagrangePoint {
             rows = [.init("What is here", "A point 60° \(b == .l4 ? "ahead of" : "behind") the Moon in its orbit, where the pull of the Earth and the Moon balance. "
@@ -259,8 +263,15 @@ public enum ShootingTips {
                     .init("Proof", "Shoot the same field on two nights: it is the point that has moved."),
                     .init("Exposure", "Use your telescope's ordinary deep-sky settings with no narrowband filter: its light is reflected sunlight.")]
         }
-        if let v = t.viewable { rows.append(.init("When", "Up and clear from \(Copy.hhmm(v.start, site: site)); highest at \(Copy.hhmm(t.peakTime, site: site)).")) }
+        if let v = t.viewable { rows.append(.init("When", upLine(v, t, site: site, night: night, clear: clear))) }
         return ShootingTip(title: "How to shoot this with \(presetName.map { "your \($0)" } ?? "your telescope")", rows: rows, source: nil)
+    }
+
+    /// "Up and clear from 18:00; highest at 20:30.", or on a night with no clear window "No clear window tonight. Up in darkness
+    /// from 18:00; highest at 20:30.": the Targets card's words for the same span.
+    static func upLine(_ v: ClearWindow, _ t: RankedTarget, site: Site, night: String, clear: Bool) -> String {
+        let span = "from \(Copy.hhmm(v.start, site: site)); highest at \(Copy.hhmm(t.peakTime, site: site))."
+        return clear ? "Up and clear \(span)" : "No clear window \(night). Up in darkness \(span)"
     }
 
     /// The Milky Way (#114, owner-approved mock-up): a camera and wide lens whatever the telescope, since even the widest

@@ -235,3 +235,21 @@ private func target(_ id: String, _ group: TargetGroup, _ type: String) -> Ranke
     let moon = ShootingTips.tip(for: target("moon", .planets, "Moon"), presetID: "origin", presetName: "Celestron Origin", stackMinutes: 60, site: site)
     #expect(moon.rows.first { $0.label == "Mode" }?.text.hasPrefix("Use SnapShot mode") == true && moon.copyLine == nil)
 }
+
+/// Owner, 29 November 2026: under a forecast of cloud all night the card said "Start at 18:00, when it is clear and high enough".
+@Test func withNoClearWindowTheTipSaysSoAndNeverCallsTheNightClear() {
+    let neb = target("NGC0281", .nebulae, "Emission nebula")
+    let cloudy = ShootingTips.tip(for: neb, presetID: "dwarf-mini", presetName: "DwarfLab DWARF Mini", stackMinutes: 300, site: site, clear: false)
+    #expect(cloudy.rows.last?.text == "No clear window tonight. Up in darkness from 23:00; highest at 01:30.")
+    let tomorrow = ShootingTips.tip(for: neb, presetID: nil, presetName: nil, stackMinutes: 300, site: site, night: "tomorrow night", clear: false)
+    #expect(tomorrow.rows.first { $0.label == "When" }?.text.hasPrefix("No clear window tomorrow night. ") == true)
+    #expect(tomorrow.rows.first { $0.label == "Frames" }?.text == "It is up in darkness for 5 h tomorrow night.")
+    let star = ShootingTips.tip(for: target("vega", .stars, "Star"), presetID: nil, presetName: nil, stackMinutes: nil, site: site, clear: false)
+    #expect(star.rows.first { $0.label == "When" }?.text == "No clear window tonight. Up in darkness from 23:00; highest at 01:30.")
+    let pluto = ShootingTips.tip(for: target("minor-pluto", .planets, "Dwarf planet"), presetID: nil, presetName: nil, stackMinutes: nil, site: site, clear: false)
+    #expect(pluto.rows.first { $0.label == "When" }?.text.hasPrefix("No clear window tonight. Up in darkness from ") == true)
+    for tip in [cloudy, tomorrow, star, pluto] { #expect(!tip.rows.contains { $0.text.contains("clear and high") || $0.text.contains("Up and clear") || $0.text.contains("up and clear") }) }
+    // A night with a clear window reads as before.
+    #expect(ShootingTips.tip(for: neb, presetID: "dwarf-mini", presetName: "DwarfLab DWARF Mini", stackMinutes: 180, site: site).rows.last?.text
+            == "Start at 23:00, when it is clear and high enough; it is best at 01:30.")
+}

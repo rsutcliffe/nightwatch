@@ -210,7 +210,8 @@ extension DetailView {
         let tip = ShootingTips.tip(for: target, presetID: preset?.id, presetName: preset?.name,
                                    // The time it is really up, not the 3 h suggested stack: "up and clear for 3 h" read as fact
                                    // beside a 5 h window (owner's UAT, 30 September 2026).
-                                   stackMinutes: target.viewable.map { $0.hours * 60 }, site: site, night: nightWords)
+                                   stackMinutes: target.viewable.map { $0.hours * 60 }, site: site, night: nightWords,
+                                   clear: plan.map { $0.primary != nil } ?? true)
         return ShootingTipCard(tip: tip)
     }
 }

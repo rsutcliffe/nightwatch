@@ -51,7 +51,8 @@ struct TargetDetailScreen: View {
                         ShootingTipCard(tip: ShootingTips.eyeTip(for: target, eye: eye, constellation: Self.constellations.first { $0.id == abbr }?.name,
                                                                 moonIllumination: plan?.moonIllumination ?? 0, moonUp: moonUp, site: site))
                     } else {
-                        ShootingTipCard(tip: ShootingTips.tip(for: target, presetID: store.config.fovPresetID, presetName: nil, stackMinutes: nil, site: site))
+                        ShootingTipCard(tip: ShootingTips.tip(for: target, presetID: store.config.fovPresetID, presetName: nil, stackMinutes: nil, site: site,
+                                                                      clear: plan.map { $0.primary != nil } ?? true))
                     }
                 }
             }
