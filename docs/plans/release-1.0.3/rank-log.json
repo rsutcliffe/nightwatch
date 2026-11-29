@@ -479,6 +479,16 @@
    "searched_depth": 25,
    "source": "app-store",
    "notes": "26 Nov 2026, owner by hand in the UK App Store app on an iPhone; not seen in the first 25 results"
+  },
+  {
+   "date": "2026-11-29",
+   "term": "chart: Weather, top free",
+   "country": "gb",
+   "platform": "mac",
+   "position": 14,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Nov 2026, a CHART position, not a search term: read in the UK Mac App Store app, Categories, Weather, Top Free Apps, See All. The list includes iPhone and iPad apps (ranks 3, 9, 12 and 13 above it); among native Mac apps Nightwatch was 10th. Read to check a rank-tracker email that claimed UK 5; Apple's public feeds the same day showed it outside the top 100 free Weather and Utilities charts on iPhone and iPad in gb, us, ca, fr, it and de"
   }
  ]
 }
