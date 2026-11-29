@@ -16,6 +16,8 @@ extension Planner {
     static let highlightRadiantDeg = 20.0
     /// An eclipse or a close pair lower than this is in the murk; the Moon's floor.
     static let highlightLowDeg = 10.0
+    /// A Moon more than this lit, and up, drowns a galaxy or a nebula wherever it is in the sky; `Events.moonNote`'s threshold.
+    static let highlightMoonLit = 0.5
 
     /// `plan` must have been made with the catalogue, or it has no targets to offer. `occultations`: the year ahead's, as the stores hold them.
     public static func highlights(plan p: NightPlan, site: Site, fov: FieldOfView, showers: [MeteorShower] = [],
@@ -49,7 +51,18 @@ extension Planner {
         // A bright night's targets are the Moon and planets, there every night: its events are its highlights.
         guard p.mode != .bright else { return out }
         let wanted = min(highlightLimit - out.count, max(1, Int(w.hours / highlightStackHours)))
-        let picks = SessionPlanner.suggestions(anchors: [], plan: p, excluding: [], window: w, brightest: true).prefix(wanted)
+        // Moon-washed means within 30° of the Moon, so a galaxy across the sky from a bright one passes: a 97% Moon's highlights were
+        // a nebula and two galaxies (owner, 29 November 2026). Judged at each one's best time, so one best before moonrise stays.
+        var moonBright: [Date: Bool] = [:]
+        let drowned = Set(p.targets.filter { t in
+            guard t.group == .galaxies || t.group == .nebulae else { return false }
+            if let known = moonBright[t.peakTime] { return known }
+            let m = Ephemeris.moon(at: t.peakTime, site: site)
+            let bright = m.position.altDeg > 0 && m.illumination > highlightMoonLit
+            moonBright[t.peakTime] = bright
+            return bright
+        }.map(\.id))
+        let picks = SessionPlanner.suggestions(anchors: [], plan: p, excluding: drowned, window: w, brightest: true).prefix(wanted)
             .sorted { $0.peakTime < $1.peakTime }
         out += picks.map { t in
             let name = t.commonName.map { $0 == t.catalogueID || t.catalogueID.isEmpty ? $0 : "\($0) (\(t.catalogueID))" } ?? t.catalogueID
