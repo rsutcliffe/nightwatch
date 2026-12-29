@@ -559,6 +559,146 @@
    "searched_depth": 3,
    "source": "app-store",
    "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late; the Mac Apps tab listed only 3 results in all (two apps and one bundle) and Nightwatch was not one of them"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "nightwatch",
+   "country": "gb",
+   "platform": "ipad",
+   "position": 1,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 1 advertisement(s) above it, so place 2 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astrophotography",
+   "country": "gb",
+   "platform": "ipad",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astronomy forecast",
+   "country": "gb",
+   "platform": "ipad",
+   "position": 31,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 33 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "smart telescope",
+   "country": "gb",
+   "platform": "ipad",
+   "position": 50,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 52 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "light pollution",
+   "country": "gb",
+   "platform": "ipad",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "stargazing",
+   "country": "gb",
+   "platform": "ipad",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "seeing",
+   "country": "gb",
+   "platform": "ipad",
+   "position": null,
+   "searched_depth": 101,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPad Air by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 101 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "nightwatch",
+   "country": "gb",
+   "platform": "iphone",
+   "position": 3,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 5 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astrophotography",
+   "country": "gb",
+   "platform": "iphone",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astronomy forecast",
+   "country": "gb",
+   "platform": "iphone",
+   "position": 33,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 35 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "smart telescope",
+   "country": "gb",
+   "platform": "iphone",
+   "position": 41,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 43 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "light pollution",
+   "country": "gb",
+   "platform": "iphone",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "stargazing",
+   "country": "gb",
+   "platform": "iphone",
+   "position": 87,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; 2 advertisement(s) above it, so place 89 on the screen"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "seeing",
+   "country": "gb",
+   "platform": "iphone",
+   "position": null,
+   "searched_depth": 100,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK App Store app on an iPhone 15 Pro by scripts/store-search/run.sh; position counts unpaid results only; the four-week read for issue 259, taken 23 days late; not among the first 100 unpaid results (102 places read with adverts)"
   }
  ]
 }
