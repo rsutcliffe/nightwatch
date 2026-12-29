@@ -489,6 +489,76 @@
    "searched_depth": null,
    "source": "app-store",
    "notes": "29 Nov 2026, a CHART position, not a search term: read in the UK Mac App Store app, Categories, Weather, Top Free Apps, See All. The list includes iPhone and iPad apps (ranks 3, 9, 12 and 13 above it); among native Mac apps Nightwatch was 10th. Read to check a rank-tracker email that claimed UK 5; Apple's public feeds the same day showed it outside the top 100 free Weather and Utilities charts on iPhone and iPad in gb, us, ca, fr, it and de"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "nightwatch",
+   "country": "gb",
+   "platform": "mac",
+   "position": 1,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astronomy forecast",
+   "country": "gb",
+   "platform": "mac",
+   "position": 1,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "smart telescope",
+   "country": "gb",
+   "platform": "mac",
+   "position": 5,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "light pollution",
+   "country": "gb",
+   "platform": "mac",
+   "position": 1,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "stargazing",
+   "country": "gb",
+   "platform": "mac",
+   "position": 10,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "astrophotography",
+   "country": "gb",
+   "platform": "mac",
+   "position": 35,
+   "searched_depth": null,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late; counted through 18 rows"
+  },
+  {
+   "date": "2026-12-29",
+   "term": "seeing",
+   "country": "gb",
+   "platform": "mac",
+   "position": null,
+   "searched_depth": 3,
+   "source": "app-store",
+   "notes": "29 Dec 2026, read in the UK Mac App Store app, Mac Apps tab, results counted left to right in rows of two; the four-week read for issue 259, taken 23 days late; the Mac Apps tab listed only 3 results in all (two apps and one bundle) and Nightwatch was not one of them"
   }
  ]
 }
