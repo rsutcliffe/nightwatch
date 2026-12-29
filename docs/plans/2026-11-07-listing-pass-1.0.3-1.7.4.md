@@ -35,6 +35,46 @@ Hand-check list for the owner (about ten minutes, Mac App Store search, Mac Apps
 `astronomy forecast`, `smart telescope`, `light pollution`, `stargazing`, `seeing`. Record each with `python3 scripts/rank_log.py add ...` from the skill, source
 `app-store`. Repeat two and four weeks after release.
 
+## Four-week read and comparison (29 December 2026)
+
+Due about 6 December, taken 23 days late, so it is a seven-week read. UK storefront, all rows in `release-1.0.3/rank-log.json`. The Mac was read in the Mac App
+Store app, Mac Apps tab. The iPhone (15 Pro) and iPad (Air) were read by `scripts/store-search/run.sh`, which drives the App Store app on the device and reads
+every result in order, to 100 unpaid results. Compare only the by-hand and scripted reads with each other: the 7 November baseline above is Apple's public API
+and is not the real ordering.
+
+| Term | Mac 10 Nov | Mac 26 Nov | Mac 29 Dec | iPhone 10 Nov | iPhone 26 Nov | iPhone 29 Dec | iPad 10 Nov | iPad 29 Dec |
+|---|---|---|---|---|---|---|---|---|
+| nightwatch | 1 | 1 | 1 | not in 32 | 4 | 3 | not in 32 | 1 |
+| astronomy forecast | 2 | 2 | 1 | not in 32 | not in 25 | 33 | not in 32 | 31 |
+| smart telescope | 4 | 3 | 5 | not in 32 | not in 25 | 41 | not in 32 | 50 |
+| light pollution | 15 | 8 | 1 | not in 32 | not in 25 | not in 100 | not in 32 | not in 100 |
+| stargazing | 8 | 10 | 10 | not in 32 | not in 25 | 87 | not in 32 | not in 100 |
+| astrophotography | not in 32 | 24 | 35 | not in 32 | not in 25 | not in 100 | not in 32 | not in 100 |
+| seeing | not in 32 | not listed (3 results) | not listed (3 results) | not in 32 | not read | not in 100 | not in 32 | not in 100 |
+
+iPhone and iPad positions on 29 December count unpaid results only; each search also showed one or two advertisements above Nightwatch ("nightwatch" was fifth
+on the iPhone screen and second on the iPad's). The by-hand reads of 10 and 26 November did not record whether advertisements were counted. The iPad was not
+read on 26 November.
+
+What it shows:
+
+- **Mac: the listing works.** First for the name, "astronomy forecast" and "light pollution" (15, then 8, then 1), fifth for "smart telescope", tenth for
+  "stargazing". "astrophotography" slipped from 24 to 35 although it is in the subtitle.
+- **iPhone and iPad: found by name only.** Nightwatch now appears for its own name on both (it did not on 10 November). The generic terms sit at 31 to 50 or
+  beyond 100. The earlier reads stopped at 25 or 32, so they cannot say whether 33, 41 and 50 are better or worse than before; these are the first real figures.
+- **Who holds the iPad's first places:** for "astronomy forecast", apps with "astronomy", "forecast" or "weather" in the visible name or subtitle, most with
+  under 100 ratings and one with none; for "light pollution", apps with the phrase in the name; for "stargazing", long-established star maps with thousands
+  of ratings (Night Sky has 93 thousand).
+
+Not recorded in `search_experiments.py`: its verdict needs App Store Search impressions for a window before and after the change, and it refuses to judge
+under 200 impressions. The one App Analytics reading on file (`release-1.0.3/search-analytics.json`) has no search impressions and about two product page views
+a day from search, so the ledger would say "too little to judge". Positions are the measure for now.
+
+**Proposed next change, for the owner to decide (one per release):** on iPhone and iPad only, a subtitle that carries "astronomy forecast", the one generic term
+with weak competition that describes the app; move "astrophotography" into the keyword field in the same edit. Leave the Mac listing as it is, as the control.
+Read positions with `scripts/store-search/run.sh` before the release and two and four weeks after. How Apple weighs name, subtitle and keywords is inferred
+from these result lists, not taken from Apple's documentation; the single change is the test.
+
 ## The changes
 
 ### Keywords (the only search-metadata change besides screenshots and the description)

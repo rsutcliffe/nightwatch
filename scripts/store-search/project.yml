@@ -1,0 +1,29 @@
+# Reads where an app appears in App Store search on a real iPhone or iPad: `scripts/store-search/run.sh`.
+# A UI test with no app of its own: it drives the App Store app. Kept apart from Phone/project.yml so that
+# signing it never touches the Nightwatch App ID or its profiles.
+name: StoreSearch
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 8B44CZ9923
+    SWIFT_VERSION: "5.0"
+targets:
+  StoreSearch:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rsutcliffe.storesearch
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  StoreSearch:
+    build:
+      targets:
+        StoreSearch: [test]
+    test:
+      targets: [StoreSearch]
