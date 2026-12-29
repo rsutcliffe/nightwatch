@@ -39,6 +39,12 @@ public enum ShootingTips {
         }
     }
 
+    /// The telescopes whose own filter is duo-band (a Seestar's is its light-pollution filter). The Origin's is an extra that
+    /// may not be fitted, and a camera's is unknown, so neither counts.
+    static func hasDuoBand(_ presetID: String?) -> Bool {
+        ["dwarf-mini", "dwarf-3", "draco", "seestar-s50", "seestar-s30", "seestar-s30-pro", "seestar-s50-pro"].contains(presetID ?? "")
+    }
+
     /// A plan row's kit, from the maker's figures: "Duo-Band · 200 × 30 s". Nil where the tips give no filter name, and for
     /// the Moon, planets, stars and constellations, whose tips carry no deep-sky filter or frames (Saturn read "Duo-Band or
     /// Astro · 200 × 30 s", owner's UAT, 29 September 2026).

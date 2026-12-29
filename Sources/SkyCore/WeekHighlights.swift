@@ -21,7 +21,7 @@ extension Planner {
 
     /// `plan` must have been made with the catalogue, or it has no targets to offer. `occultations`: the year ahead's, as the stores hold them.
     public static func highlights(plan p: NightPlan, site: Site, fov: FieldOfView, showers: [MeteorShower] = [],
-                                  occultations: [SkyEvent] = []) -> [String] {
+                                  occultations: [SkyEvent] = [], presetID: String? = nil) -> [String] {
         guard let w = p.primary else { return [] }
         func inWindow(_ d: Date) -> Bool { d >= w.start && d <= w.end }
         var events: [(time: Date, text: String)] = []
@@ -53,9 +53,12 @@ extension Planner {
         let wanted = min(highlightLimit - out.count, max(1, Int(w.hours / highlightStackHours)))
         // Moon-washed means within 30° of the Moon, so a galaxy across the sky from a bright one passes: a 97% Moon's highlights were
         // a nebula and two galaxies (owner, 29 November 2026). Judged at each one's best time, so one best before moonrise stays.
+        // A duo-band filter passes an emission nebula's light under that Moon (29 December 2026), so those stay.
+        let duoBand = ShootingTips.hasDuoBand(presetID)
         var moonBright: [Date: Bool] = [:]
         let drowned = Set(p.targets.filter { t in
             guard t.group == .galaxies || t.group == .nebulae else { return false }
+            if duoBand && t.group == .nebulae && ShootingTips.kind(t) == .emission { return false }
             if let known = moonBright[t.peakTime] { return known }
             let m = Ephemeris.moon(at: t.peakTime, site: site)
             let bright = m.position.altDeg > 0 && m.illumination > highlightMoonLit

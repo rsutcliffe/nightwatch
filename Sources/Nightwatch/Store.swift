@@ -498,7 +498,8 @@ final class Store: ObservableObject {
         plan = p; tomorrow = t
         fetchPagePhotosAhead(for: p)
         week = Planner.week(tonight: p, tomorrow: t, forecast: fc, site: site, fov: fov, rule: rule, bright: config.brightNights,
-                            catalog: catalog, constellations: constellations, stars: stars, showers: showers, occultations: occultationsAhead)
+                            catalog: catalog, constellations: constellations, stars: stars, showers: showers, occultations: occultationsAhead,
+                            presetID: config.fovPresetID)
         scheduleCheck(at: [Ephemeris.nightEnds(night)] + AlertEngine.dueTimes(tonight: p, settings: config.alerts))
         let moonKey = "\(night.key)|\(site.latitude)|\(site.longitude)"
         if moonlessFor != moonKey { moonlessRun = MoonCalendar.nextRun(from: night, site: site); moonlessFor = moonKey }

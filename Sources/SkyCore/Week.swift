@@ -20,7 +20,8 @@ extension Planner {
     /// highlights are chosen from is made with the catalogue and dropped, and only for a night with a clear window.
     public static func week(tonight: NightPlan, tomorrow: NightPlan?, forecast: Forecast, site: Site, fov: FieldOfView, rule: GoRule,
                             bright: BrightSettings?, catalog: Catalog = Catalog(objects: []), constellations: [Constellation] = [],
-                            stars: [BrightStar] = [], showers: [MeteorShower] = [], occultations: [SkyEvent] = []) -> [WeekNight] {
+                            stars: [BrightStar] = [], showers: [MeteorShower] = [], occultations: [SkyEvent] = [],
+                            presetID: String? = nil) -> [WeekNight] {
         guard let last = forecast.hours.map(\.time).max() else { return [] }
         var out: [WeekNight] = []
         for i in 0..<weekNights {
@@ -44,7 +45,7 @@ extension Planner {
             let end = plan.night.darkEnd ?? plan.night.nauticalEnd ?? plan.night.sunrise
             guard last.addingTimeInterval(3600) >= end else { return out }
             let highlights = catalog.objects.isEmpty ? [] : full.map {
-                Planner.highlights(plan: $0, site: site, fov: fov, showers: showers, occultations: occultations)
+                Planner.highlights(plan: $0, site: site, fov: fov, showers: showers, occultations: occultations, presetID: presetID)
             } ?? []
             out.append(WeekNight(plan: plan, daysAhead: i, highlights: highlights))
         }
