@@ -176,6 +176,18 @@ private func brightMoonUp(at d: Date) -> Bool {
     }
 }
 
+/// A duo-band filter passes emission nebulae under a bright Moon; galaxies and other nebulae still go.
+@Test func aDuoBandFilterKeepsEmissionNebulaeUnderABrightMoon() throws {
+    let p = try clearNight(2026, 1, 1, hours: 8)
+    #expect(p.moonIllumination > 0.9)
+    let h = Planner.highlights(plan: p, site: site, fov: frame, presetID: "dwarf-mini")
+    #expect(Planner.highlights(plan: p, site: site, fov: frame) != h)
+    print("HIGHLIGHT 1 Jan, duo-band: \(h)")
+    let picks = try h.map { try #require(named($0, in: p)) }
+    #expect(picks.contains { $0.group == .nebulae && ShootingTips.kind($0) == .emission })
+    #expect(picks.allSatisfy { !$0.moonWashed && $0.group != .galaxies && ($0.group != .nebulae || ShootingTips.kind($0) == .emission) })
+}
+
 @Test func aGalaxyBestBeforeABrightMoonRisesStaysInTheHighlights() throws {
     let p = try clearNight(2026, 11, 29, hours: 8)   // 67% Moon, rising about 21:40: clear 20:00–04:00
     let w = try #require(p.primary)
