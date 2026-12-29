@@ -70,10 +70,11 @@ Not recorded in `search_experiments.py`: its verdict needs App Store Search impr
 under 200 impressions. The one App Analytics reading on file (`release-1.0.3/search-analytics.json`) has no search impressions and about two product page views
 a day from search, so the ledger would say "too little to judge". Positions are the measure for now.
 
-**Proposed next change, for the owner to decide (one per release):** on iPhone and iPad only, a subtitle that carries "astronomy forecast", the one generic term
-with weak competition that describes the app; move "astrophotography" into the keyword field in the same edit. Leave the Mac listing as it is, as the control.
-Read positions with `scripts/store-search/run.sh` before the release and two and four weeks after. How Apple weighs name, subtitle and keywords is inferred
-from these result lists, not taken from Apple's documentation; the single change is the test.
+**Next change, decided 29 December:** the subtitle becomes "Astronomy forecast & planner"; "astrophotography" moves into the keywords, and "astronomy" and
+"forecast" leave them. It goes out with the next release, not one of its own. The text is in `release-1.1.1/`. It applies to iPhone, iPad and Mac: the
+subtitle is shared by every platform of one app record, so there is no control platform (an earlier draft of this section proposed iPhone and iPad only,
+which is not possible). Expect little: both words are already in the iPhone and iPad keywords. Read all three platforms before the release and two and
+four weeks after. "astrophotography" on the Mac (35) is the position most likely to slip; if nothing gains, restore the old subtitle in the release after.
 
 ## The changes
 

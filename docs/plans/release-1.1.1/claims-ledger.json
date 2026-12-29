@@ -1,0 +1,108 @@
+{
+ "_note": "Release 1.1.1 / 1.8.1. From 1.0.3 / 1.7.4: target count and download size updated (survey-set-1 is 19.7 MB since 25 November); C11 backs the new What's New line.",
+ "claims": [
+  {
+   "id": "C1",
+   "phrases": [
+    "no accounts, no advertising and no tracking"
+   ],
+   "evidence": {
+    "file": "PRIVACY.md",
+    "contains": "(?i)no advertising|no ads|not track"
+   }
+  },
+  {
+   "id": "C2",
+   "phrases": [
+    "about 20 MB",
+    "downloads once"
+   ],
+   "evidence": {
+    "url": "https://github.com/rsutcliffe/nightwatch/releases/tag/survey-set-1",
+    "contains": "survey-set"
+   }
+  },
+  {
+   "id": "C4",
+   "phrases": [
+    "two forecasts compared",
+    "apple weather, with open-meteo"
+   ],
+   "evidence": {
+    "file": "PRIVACY.md",
+    "contains": "(?i)open-meteo"
+   }
+  },
+  {
+   "id": "C5",
+   "phrases": [
+    "red night mode"
+   ],
+   "evidence": {
+    "file": "Phone/Sources/PhoneUI/RootView.swift",
+    "contains": "(?i)red"
+   }
+  },
+  {
+   "id": "C6",
+   "phrases": [
+    "lock screen card"
+   ],
+   "evidence": {
+    "file": "Phone/App/LiveActivityScheduler.swift",
+    "contains": "ActivityKit"
+   }
+  },
+  {
+   "id": "C7",
+   "phrases": [
+    "nightwatch is open source"
+   ],
+   "evidence": {
+    "file": "LICENSE",
+    "contains": "MIT License"
+   }
+  },
+  {
+   "id": "C8",
+   "phrases": [
+    "2,080 targets",
+    "downloaded once"
+   ],
+   "evidence": {
+    "file": "docs/releasing.md",
+    "contains": "2,080 targets"
+   }
+  },
+  {
+   "id": "C9",
+   "phrases": [
+    "moonless nights"
+   ],
+   "evidence": {
+    "file": "Sources/SkyCore/MoonCalendar.swift",
+    "contains": "MoonlessRun"
+   }
+  },
+  {
+   "id": "C10",
+   "phrases": [
+    "presets for popular smart telescopes"
+   ],
+   "evidence": {
+    "file": "Sources/SkyCore/Config.swift",
+    "contains": "TelescopePresets"
+   }
+  },
+  {
+   "id": "C11",
+   "phrases": [
+    "no clear window"
+   ],
+   "evidence": {
+    "file": "Sources/SkyCore/ShootingTips.swift",
+    "contains": "No clear window"
+   }
+  }
+ ]
+}
